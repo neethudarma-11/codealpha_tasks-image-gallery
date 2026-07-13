@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Image Gallery</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#111;
+      color:white;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      font-size:2.5rem;
+    }
+
+    /* FILTER BUTTONS */
+    .filters{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:30px;
+    }
+
+    .filters button{
+      padding:10px 18px;
+      border:none;
+      border-radius:25px;
+      cursor:pointer;
+      background:#333;
+      color:white;
+      transition:0.3s;
+    }
+
+    .filters button:hover,
+    .filters button.active{
+      background:#ff9800;
+      transform:translateY(-2px);
+    }
+
+    /* GALLERY GRID */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery-item{
+      position:relative;
+      overflow:hidden;
+      border-radius:15px;
+      cursor:pointer;
+      transition:transform 0.4s ease;
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      display:block;
+      transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+    }
+
+    /* HOVER EFFECT */
+    .gallery-item:hover img{
+      transform:scale(1.1);
+      filter:brightness(70%);
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      opacity:0;
+      transition:0.4s;
+      background:rgba(0,0,0,0.4);
+      font-size:1.3rem;
+      font-weight:bold;
+    }
+
+    .gallery-item:hover .overlay{
+      opacity:1;
+    }
+
+    /* LIGHTBOX */
+    .lightbox{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.95);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+      padding:20px;
+    }
+
+    .lightbox img{
+      max-width:90%;
+      max-height:80vh;
+      border-radius:10px;
+      animation:zoomIn 0.4s ease;
+    }
+
+    @keyframes zoomIn{
+      from{
+        transform:scale(0.7);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    /* BUTTONS */
+    .close,
+    .prev,
+    .next{
+      position:absolute;
+      color:white;
+      font-size:2rem;
+      cursor:pointer;
+      user-select:none;
+      transition:0.3s;
+    }
+
+    .close:hover,
+    .prev:hover,
+    .next:hover{
+      color:#ff9800;
+    }
+
+    .close{
+      top:20px;
+      right:30px;
+    }
+
+    .prev{
+      left:30px;
+      top:50%;
+      transform:translateY(-50%);
+    }
+
+    .next{
+      right:30px;
+      top:50%;
+      transform:translateY(-50%);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      h1{
+        font-size:2rem;
+      }
+
+      .gallery-item img{
+        height:200px;
+      }
+
+      .prev,
+      .next{
+        font-size:1.5rem;
+      }
+    }
+
+    @media(max-width:480px){
+      .gallery{
+        grid-template-columns:1fr;
+      }
+
+      .gallery-item img{
+        height:220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Responsive Image Gallery</h1>
+
+  <!-- FILTER BUTTONS -->
+  <div class="filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="nature">Nature</button>
+    <button data-filter="city">City</button>
+    <button data-filter="animals">Animals</button>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery">
+
+    <div class="gallery-item nature">
+      <img src="https://picsum.photos/id/1015/600/400" alt="">
+      <div class="overlay">Nature</div>
+    </div>
+
+    <div class="gallery-item city">
+      <img src="https://picsum.photos/id/1011/600/400" alt="">
+      <div class="overlay">City</div>
+    </div>
+
+    <div class="gallery-item animals">
+      <img src="https://picsum.photos/id/1025/600/400" alt="">
+      <div class="overlay">Animals</div>
+    </div>
+
+    <div class="gallery-item nature">
+      <img src="https://picsum.photos/id/1039/600/400" alt="">
+      <div class="overlay">Nature</div>
+    </div>
+
+    <div class="gallery-item city">
+      <img src="https://picsum.photos/id/1043/600/400" alt="">
+      <div class="overlay">City</div>
+    </div>
+
+    <div class="gallery-item animals">
+      <img src="https://picsum.photos/id/237/600/400" alt="">
+      <div class="overlay">Animals</div>
+    </div>
+    <!-- ADD THESE EXTRA IMAGES INSIDE THE .gallery DIV -->
+
+<div class="gallery-item nature">
+  <img src="https://picsum.photos/id/1056/600/400" alt="">
+  <div class="overlay">Nature</div>
+</div>
+
+<div class="gallery-item city">
+  <img src="https://picsum.photos/id/1060/600/400" alt="">
+  <div class="overlay">City</div>
+</div>
+
+<div class="gallery-item animals">
+  <img src="https://picsum.photos/id/1074/600/400" alt="">
+  <div class="overlay">Animals</div>
+</div>
+
+<div class="gallery-item nature">
+  <img src="https://picsum.photos/id/1084/600/400" alt="">
+  <div class="overlay">Nature</div>
+</div>
+
+<div class="gallery-item city">
+  <img src="https://picsum.photos/id/1080/600/400" alt="">
+  <div class="overlay">City</div>
+</div>
+
+<div class="gallery-item animals">
+  <img src="https://picsum.photos/id/169/600/400" alt="">
+  <div class="overlay">Animals</div>
+</div>
+
+<div class="gallery-item nature">
+  <img src="https://picsum.photos/id/1016/600/400" alt="">
+  <div class="overlay">Nature</div>
+</div>
+
+<div class="gallery-item city">
+  <img src="https://picsum.photos/id/1012/600/400" alt="">
+  <div class="overlay">City</div>
+</div>
+
+<div class="gallery-item animals">
+  <img src="https://picsum.photos/id/433/600/400" alt="">
+  <div class="overlay">Animals</div>
+</div>
+
+<div class="gallery-item nature">
+  <img src="https://picsum.photos/id/1040/600/400" alt="">
+  <div class="overlay">Nature</div>
+</div>
+
+<div class="gallery-item city">
+  <img src="https://picsum.photos/id/1031/600/400" alt="">
+  <div class="overlay">City</div>
+</div>
+
+<div class="gallery-item animals">
+  <img src="https://picsum.photos/id/593/600/400" alt="">
+  <div class="overlay">Animals</div>
+</div>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox">
+    <span class="close">&times;</span>
+    <span class="prev">&#10094;</span>
+
+    <img src="" alt="Preview">
+
+    <span class="next">&#10095;</span>
+  </div>
+
+  <script>
+    const galleryItems = document.querySelectorAll(".gallery-item");
+    const lightbox = document.querySelector(".lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+    const closeBtn = document.querySelector(".close");
+    const nextBtn = document.querySelector(".next");
+    const prevBtn = document.querySelector(".prev");
+
+    let currentIndex = 0;
+
+    // OPEN LIGHTBOX
+    galleryItems.forEach((item, index) => {
+      item.addEventListener("click", () => {
+        currentIndex = index;
+        showImage();
+        lightbox.style.display = "flex";
+      });
+    });
+
+    // SHOW IMAGE
+    function showImage(){
+      const img = galleryItems[currentIndex].querySelector("img");
+      lightboxImg.src = img.src;
+    }
+
+    // NEXT IMAGE
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % galleryItems.length;
+      showImage();
+    });
+
+    // PREV IMAGE
+    prevBtn.addEventListener("click", () => {
+      currentIndex =
+        (currentIndex - 1 + galleryItems.length) %
+        galleryItems.length;
+
+      showImage();
+    });
+
+    // CLOSE LIGHTBOX
+    closeBtn.addEventListener("click", () => {
+      lightbox.style.display = "none";
+    });
+
+    // CLOSE WHEN CLICK OUTSIDE IMAGE
+    lightbox.addEventListener("click", (e) => {
+      if(e.target === lightbox){
+        lightbox.style.display = "none";
+      }
+    });
+
+    // FILTER FUNCTIONALITY
+    const filterButtons = document.querySelectorAll(".filters button");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+
+        // ACTIVE BUTTON
+        filterButtons.forEach(btn =>
+          btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        galleryItems.forEach(item => {
+
+          if(filter === "all"){
+            item.style.display = "block";
+          }
+          else if(item.classList.contains(filter)){
+            item.style.display = "block";
+          }
+          else{
+            item.style.display = "none";
+          }
+
+        });
+
+      });
+    });
+
+    // KEYBOARD NAVIGATION
+    document.addEventListener("keydown", (e) => {
+
+      if(lightbox.style.display === "flex"){
+
+        if(e.key === "ArrowRight"){
+          nextBtn.click();
+        }
+
+        if(e.key === "ArrowLeft"){
+          prevBtn.click();
+        }
+
+        if(e.key === "Escape"){
+          lightbox.style.display = "none";
+        }
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>
